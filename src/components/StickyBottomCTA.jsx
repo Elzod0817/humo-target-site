@@ -26,10 +26,10 @@ export default function StickyBottomCTA({ t, onDownloadClick }) {
         isVisible ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0 pointer-events-none'
       }`}
     >
-      <div className="bg-[#131822]/95 backdrop-blur-xl border border-white/10 p-2.5 rounded-2xl shadow-2xl flex items-center justify-between gap-3">
+      <div className="bg-white/95 dark:bg-[#131822]/95 backdrop-blur-xl border border-slate-200 dark:border-white/10 p-2.5 rounded-2xl shadow-2xl flex items-center justify-between gap-3 transition-colors duration-200">
         {/* App Logo & Text */}
         <div className="flex items-center space-x-2.5 pl-1.5 overflow-hidden">
-          <div className="w-9 h-9 rounded-xl bg-[#181F2C] p-1 border border-white/10 shrink-0 flex items-center justify-center">
+          <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-[#181F2C] p-1 border border-slate-200 dark:border-white/10 shrink-0 flex items-center justify-center">
             <img 
               src="/assets/brand/logo.png" 
               alt="Humo Logistics" 
@@ -37,8 +37,8 @@ export default function StickyBottomCTA({ t, onDownloadClick }) {
             />
           </div>
           <div className="flex flex-col truncate">
-            <span className="text-xs font-bold text-white truncate">Humo Logistics</span>
-            <span className="text-[10px] text-gray-400 truncate">0% {t.hero.stats.commission}</span>
+            <span className="text-xs font-bold text-slate-900 dark:text-white truncate">Humo Logistics</span>
+            <span className="text-[10px] text-slate-500 dark:text-gray-400 truncate">0% {t.hero.stats.commission}</span>
           </div>
         </div>
 

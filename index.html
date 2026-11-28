@@ -1,8 +1,22 @@
 <!doctype html>
-<html lang="uz" class="dark scroll-smooth">
+<html lang="uz" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Theme Initialization Script -->
+    <script>
+      (function() {
+        try {
+          var theme = localStorage.getItem('theme');
+          if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
     
     <!-- Primary Meta Tags -->
     <title>Humo Logistics — Yuk egasi va haydovchi bitta ilovada</title>
@@ -68,7 +82,7 @@
     </script>
     -->
   </head>
-  <body class="bg-[#0B0E14] text-white font-sans antialiased selection:bg-[#FF6B00] selection:text-white">
+  <body class="bg-[#F8FAFC] dark:bg-[#0B0E14] text-slate-900 dark:text-white font-sans antialiased selection:bg-[#FF6B00] selection:text-white transition-colors duration-200">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

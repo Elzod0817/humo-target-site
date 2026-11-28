@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { translations } from './translations';
 import { isGooglePlayLive } from './config';
 import Header from './components/Header';
@@ -15,8 +15,32 @@ import DownloadToast from './components/DownloadToast';
 
 export default function App() {
   const [lang, setLang] = useState('uz');
+  const [theme, setTheme] = useState(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || saved === 'light') return saved;
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        return 'dark';
+      }
+    }
+    return 'light'; // Standard default: Light Mode
+  });
+
   const [legalModal, setLegalModal] = useState({ isOpen: false, type: 'privacy' });
   const [isToastOpen, setIsToastOpen] = useState(false);
+
+  useEffect(() => {
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
 
   const t = translations[lang] || translations.uz;
 
@@ -36,9 +60,15 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0E14] text-white flex flex-col font-sans selection:bg-[#FF6B00] selection:text-white">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B0E14] text-slate-900 dark:text-white flex flex-col font-sans selection:bg-[#FF6B00] selection:text-white transition-colors duration-200">
       {/* Sticky Header */}
-      <Header lang={lang} setLang={setLang} t={t} />
+      <Header 
+        lang={lang} 
+        setLang={setLang} 
+        t={t} 
+        theme={theme} 
+        toggleTheme={toggleTheme} 
+      />
 
       {/* Main Content Sections */}
       <main className="flex-1">

@@ -128,29 +128,30 @@ export default function LegalModal({ isOpen, type, onClose, lang }) {
   const activeContent = type === 'terms' ? content.terms : content.privacy;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-black/80 backdrop-blur-md animate-fadeIn">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-black/75 backdrop-blur-md animate-fadeIn">
       <div 
-        className="relative w-full max-w-2xl bg-[#131822] border border-white/10 rounded-3xl shadow-2xl overflow-hidden my-auto flex flex-col max-h-[85vh]"
+        className="relative w-full max-w-2xl bg-white dark:bg-[#131822] border border-slate-200 dark:border-white/10 rounded-3xl shadow-2xl overflow-hidden my-auto flex flex-col max-h-[85vh] transition-colors duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-white/10 bg-[#181F2C]/60 sticky top-0 z-10 backdrop-blur">
+        <div className="flex items-center justify-between px-6 py-5 border-b border-slate-200 dark:border-white/10 bg-slate-50/90 dark:bg-[#181F2C]/60 sticky top-0 z-10 backdrop-blur">
           <div className="flex items-center space-x-3">
             <div className="w-10 h-10 rounded-xl bg-[#FF6B00]/10 border border-[#FF6B00]/20 flex items-center justify-center text-[#FF6B00]">
               {type === 'terms' ? <FileText className="w-5 h-5" /> : <ShieldCheck className="w-5 h-5" />}
             </div>
             <div>
-              <h3 className="text-lg font-bold text-white leading-tight">
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white leading-tight">
                 {activeContent.title}
               </h3>
-              <p className="text-xs text-gray-400 mt-0.5">
+              <p className="text-xs text-slate-500 dark:text-gray-400 mt-0.5">
                 {activeContent.updated}
               </p>
             </div>
           </div>
           <button 
+            type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white flex items-center justify-center transition-colors"
+            className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-900 dark:bg-white/5 dark:hover:bg-white/10 dark:text-gray-400 dark:hover:text-white flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Yopish"
           >
             <X className="w-5 h-5" />
@@ -158,14 +159,14 @@ export default function LegalModal({ isOpen, type, onClose, lang }) {
         </div>
 
         {/* Content body */}
-        <div className="px-6 py-6 overflow-y-auto space-y-6 text-sm text-gray-300 leading-relaxed">
+        <div className="px-6 py-6 overflow-y-auto space-y-6 text-sm text-slate-600 dark:text-gray-300 leading-relaxed">
           {activeContent.sections.map((sec, idx) => (
-            <div key={idx} className="p-4 rounded-2xl bg-white/[0.02] border border-white/5">
-              <h4 className="text-base font-semibold text-white mb-2 flex items-center space-x-2">
+            <div key={idx} className="p-4 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/5">
+              <h4 className="text-base font-semibold text-slate-900 dark:text-white mb-2 flex items-center space-x-2">
                 <span className="text-[#FF6B00]">•</span>
                 <span>{sec.heading}</span>
               </h4>
-              <p className="text-gray-300">
+              <p className="text-slate-600 dark:text-gray-300">
                 {sec.body}
               </p>
             </div>
@@ -173,10 +174,11 @@ export default function LegalModal({ isOpen, type, onClose, lang }) {
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-white/10 bg-[#181F2C]/40 flex justify-end">
+        <div className="px-6 py-4 border-t border-slate-200 dark:border-white/10 bg-slate-50/90 dark:bg-[#181F2C]/40 flex justify-end">
           <button
+            type="button"
             onClick={onClose}
-            className="px-6 py-2.5 rounded-xl bg-[#FF6B00] hover:bg-[#E55F00] text-white font-semibold text-sm transition-colors shadow-lg shadow-[#FF6B00]/20"
+            className="px-6 py-2.5 rounded-xl bg-[#FF6B00] hover:bg-[#E55F00] text-white font-semibold text-sm transition-colors shadow-lg shadow-[#FF6B00]/20 cursor-pointer"
           >
             {isUz ? "Tushunarli" : "Понятно"}
           </button>

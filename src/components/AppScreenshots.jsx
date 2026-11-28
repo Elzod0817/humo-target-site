@@ -52,7 +52,7 @@ export default function AppScreenshots({ t }) {
   const activeScreen = t.screens.list[currentIndex];
 
   return (
-    <section id="screens" className="py-16 sm:py-24 relative overflow-hidden bg-gradient-to-b from-[#0B0E14] via-[#131822] to-[#0B0E14]">
+    <section id="screens" className="py-16 sm:py-24 relative overflow-hidden bg-gradient-to-b from-[#F8FAFC] via-slate-100 to-[#F8FAFC] dark:from-[#0B0E14] dark:via-[#131822] dark:to-[#0B0E14] transition-colors duration-200">
       {/* Decorative backdrop glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#FF6B00]/10 rounded-full blur-[140px] pointer-events-none" />
 
@@ -62,10 +62,10 @@ export default function AppScreenshots({ t }) {
           <div className="inline-flex items-center px-3.5 py-1 rounded-full bg-[#FF6B00]/10 border border-[#FF6B00]/20 text-[#FF6B00] text-xs font-bold uppercase tracking-wider mb-4">
             {t.screens.badge}
           </div>
-          <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight mb-4">
+          <h2 className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight mb-4">
             {t.screens.title}
           </h2>
-          <p className="text-sm sm:text-base text-gray-400">
+          <p className="text-sm sm:text-base text-slate-600 dark:text-gray-400">
             {t.screens.subtitle}
           </p>
         </div>
@@ -81,7 +81,7 @@ export default function AppScreenshots({ t }) {
                 className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
                   currentIndex === idx
                     ? 'bg-[#FF6B00] text-white shadow-md shadow-[#FF6B00]/30 scale-105'
-                    : 'bg-[#181F2C] text-gray-400 hover:text-white border border-white/5'
+                    : 'bg-white dark:bg-[#181F2C] text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-white/5 shadow-sm dark:shadow-none'
                 }`}
               >
                 {item.title}
@@ -99,7 +99,7 @@ export default function AppScreenshots({ t }) {
             {/* Left Button */}
             <button
               onClick={handlePrev}
-              className="absolute -left-3 sm:-left-8 z-30 p-2.5 sm:p-3 rounded-full bg-[#181F2C]/90 hover:bg-[#FF6B00] border border-white/10 text-white shadow-xl transition-all duration-200 active:scale-95"
+              className="absolute -left-3 sm:-left-8 z-30 p-2.5 sm:p-3 rounded-full bg-white/95 text-slate-700 hover:bg-[#FF6B00] hover:text-white dark:bg-[#181F2C]/90 dark:text-white border border-slate-200 dark:border-white/10 shadow-xl transition-all duration-200 active:scale-95"
               aria-label={t.screens.prevAria}
             >
               <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -137,7 +137,7 @@ export default function AppScreenshots({ t }) {
             {/* Right Button */}
             <button
               onClick={handleNext}
-              className="absolute -right-3 sm:-right-8 z-30 p-2.5 sm:p-3 rounded-full bg-[#181F2C]/90 hover:bg-[#FF6B00] border border-white/10 text-white shadow-xl transition-all duration-200 active:scale-95"
+              className="absolute -right-3 sm:-right-8 z-30 p-2.5 sm:p-3 rounded-full bg-white/95 text-slate-700 hover:bg-[#FF6B00] hover:text-white dark:bg-[#181F2C]/90 dark:text-white border border-slate-200 dark:border-white/10 shadow-xl transition-all duration-200 active:scale-95"
               aria-label={t.screens.nextAria}
             >
               <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
@@ -146,10 +146,10 @@ export default function AppScreenshots({ t }) {
 
           {/* Active Screen Caption Info */}
           <div className="mt-8 text-center max-w-sm px-4">
-            <h3 className="text-lg sm:text-xl font-bold text-white mb-1">
+            <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-1">
               {activeScreen.title}
             </h3>
-            <p className="text-xs sm:text-sm text-gray-400">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-gray-400">
               {activeScreen.subtitle}
             </p>
 
@@ -162,7 +162,7 @@ export default function AppScreenshots({ t }) {
                   className={`h-2 rounded-full transition-all duration-300 ${
                     currentIndex === idx
                       ? 'w-6 bg-[#FF6B00]'
-                      : 'w-2 bg-white/20 hover:bg-white/40'
+                      : 'w-2 bg-slate-300 dark:bg-white/20 hover:bg-slate-400 dark:hover:bg-white/40'
                   }`}
                   aria-label={`Skrinshot ${idx + 1}`}
                 />

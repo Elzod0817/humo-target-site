@@ -19,13 +19,13 @@ export default function DownloadToast({ isOpen, onClose, t }) {
 
   return (
     <div className="fixed bottom-20 sm:bottom-8 right-4 left-4 sm:left-auto sm:right-8 z-50 max-w-md animate-slide-up">
-      <div className="bg-[#131822]/95 backdrop-blur-xl border border-[#FF6B00]/40 rounded-3xl p-5 shadow-2xl shadow-black/80 text-white relative overflow-hidden ring-1 ring-white/10">
+      <div className="bg-white/95 dark:bg-[#131822]/95 backdrop-blur-xl border border-slate-200 dark:border-[#FF6B00]/40 rounded-3xl p-5 shadow-2xl text-slate-900 dark:text-white relative overflow-hidden ring-1 ring-black/5 dark:ring-white/10 transition-colors duration-200">
         {/* Ambient glow */}
-        <div className="absolute top-0 right-0 w-32 h-32 bg-[#FF6B00]/20 rounded-full blur-2xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-32 h-32 bg-[#FF6B00]/15 rounded-full blur-2xl pointer-events-none" />
 
         <div className="flex items-start space-x-3.5 relative z-10">
           {/* Icon */}
-          <div className="w-11 h-11 rounded-2xl bg-[#1A202C] border border-[#FF6B00]/30 flex items-center justify-center shrink-0 shadow-md">
+          <div className="w-11 h-11 rounded-2xl bg-slate-100 dark:bg-[#1A202C] border border-slate-200 dark:border-[#FF6B00]/30 flex items-center justify-center shrink-0 shadow-md">
             <GooglePlayIcon className="w-6 h-6" />
           </div>
 
@@ -37,10 +37,10 @@ export default function DownloadToast({ isOpen, onClose, t }) {
               </span>
               <Sparkles className="w-3 h-3 text-[#FF8533]" />
             </div>
-            <h4 className="text-sm sm:text-base font-bold text-white leading-snug">
+            <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug">
               {notice.message}
             </h4>
-            <p className="text-xs text-gray-300 mt-1 leading-relaxed">
+            <p className="text-xs text-slate-600 dark:text-gray-300 mt-1 leading-relaxed">
               {notice.sub}
             </p>
 
@@ -62,7 +62,7 @@ export default function DownloadToast({ isOpen, onClose, t }) {
           {/* Close button */}
           <button
             onClick={onClose}
-            className="absolute top-1 right-1 p-1.5 rounded-full text-gray-400 hover:text-white hover:bg-white/10 transition-colors"
+            className="absolute top-1 right-1 p-1.5 rounded-full text-slate-400 hover:text-slate-700 dark:text-gray-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
             aria-label={t.legal.close}
           >
             <X className="w-4 h-4" />

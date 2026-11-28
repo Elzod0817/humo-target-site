@@ -38,15 +38,15 @@ export default function Hero({ t, onDownloadClick }) {
           playsInline
           src="/assets/video/hero_bg.mp4"
           poster="/assets/images/hero_poster.jpg"
-          className="w-full h-full object-cover object-center scale-105"
+          className="w-full h-full object-cover object-[75%_center] md:object-center brightness-110 contrast-105 scale-105"
         >
           <source src="/assets/video/hero_bg.mp4" type="video/mp4" />
           <source src="/assets/vedio/hero_bg.mp4" type="video/mp4" />
           <source src="/assets/vedio/hero_bg.mp4.mp4" type="video/mp4" />
         </video>
 
-        {/* 65-75% Dark Gradient Overlay for Maximum Legibility */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0B0E14]/85 via-[#0B0E14]/70 to-[#0B0E14]" />
+        {/* Lightweight Gradient Overlay - 20-25% at center for maximum truck clarity */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/25 to-black/75" />
         
         {/* Subtle radial glow in brand orange */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] sm:w-[600px] h-[350px] sm:h-[600px] bg-[#FF6B00]/15 rounded-full blur-[120px] pointer-events-none" />
@@ -55,15 +55,15 @@ export default function Hero({ t, onDownloadClick }) {
       {/* Main Hero Content */}
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
         {/* Top Trust Badge */}
-        <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white/[0.08] border border-white/10 backdrop-blur-md mb-6 animate-fadeIn">
+        <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-black/40 backdrop-blur-md border border-white/20 mb-6 animate-fadeIn drop-shadow-[0_2px_8px_rgba(0,0,0,0.7)]">
           <span className="flex h-2 w-2 rounded-full bg-[#FF6B00] animate-ping" />
-          <span className="text-xs sm:text-sm font-medium text-gray-200">
+          <span className="text-xs sm:text-sm font-semibold text-white">
             {t.hero.badge}
           </span>
         </div>
 
-        {/* Main Headline */}
-        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.15] sm:leading-[1.18] mb-6">
+        {/* Main Headline with High-contrast drop shadow */}
+        <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.15] sm:leading-[1.18] mb-6 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
           {t.hero.titleStart}
           <span className="text-gradient-orange inline-block">
             {t.hero.titleHighlight}
@@ -71,8 +71,8 @@ export default function Hero({ t, onDownloadClick }) {
           {t.hero.titleEnd}
         </h1>
 
-        {/* Subtitle / Description */}
-        <p className="max-w-2xl text-base sm:text-lg lg:text-xl text-gray-300 leading-relaxed font-normal mb-8 sm:mb-10 text-balance">
+        {/* Subtitle / Description with High-contrast drop shadow */}
+        <p className="max-w-2xl text-base sm:text-lg lg:text-xl text-white/90 leading-relaxed font-normal mb-8 sm:mb-10 text-balance drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
           {t.hero.description}
         </p>
 
@@ -94,7 +94,7 @@ export default function Hero({ t, onDownloadClick }) {
           </a>
 
           {/* iOS Note with Telegram link */}
-          <div className="flex items-center justify-center flex-wrap gap-1.5 text-xs sm:text-sm text-gray-400 font-normal px-4 text-center leading-relaxed max-w-sm sm:max-w-md">
+          <div className="flex items-center justify-center flex-wrap gap-1.5 text-xs sm:text-sm text-gray-200 font-normal px-4 text-center leading-relaxed max-w-sm sm:max-w-md drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
             <span>{t.hero.iosNoteStart} •</span>
             <a
               href={APP_CONFIG.TELEGRAM_CHANNEL_URL}
@@ -109,21 +109,21 @@ export default function Hero({ t, onDownloadClick }) {
 
         {/* Stats / Social Proof Cards */}
         <div className="mt-12 sm:mt-16 grid grid-cols-3 gap-2 sm:gap-4 w-full max-w-2xl">
-          <div className="p-3 sm:p-4 rounded-2xl bg-[#131822]/80 border border-white/5 backdrop-blur-md flex flex-col items-center text-center">
-            <span className="text-base sm:text-2xl font-black text-white">5,000+</span>
-            <span className="text-[11px] sm:text-xs text-gray-400 mt-0.5">
+          <div className="p-3 sm:p-4 rounded-2xl bg-white/95 dark:bg-[#131822]/80 border border-slate-200/90 dark:border-white/5 backdrop-blur-md shadow-sm flex flex-col items-center text-center transition-all">
+            <span className="text-base sm:text-2xl font-black text-slate-900 dark:text-white">5,000+</span>
+            <span className="text-[11px] sm:text-xs text-slate-600 dark:text-gray-400 mt-0.5">
               {t.hero.stats.drivers}
             </span>
           </div>
-          <div className="p-3 sm:p-4 rounded-2xl bg-[#131822]/80 border border-white/5 backdrop-blur-md flex flex-col items-center text-center">
-            <span className="text-base sm:text-2xl font-black text-white">100%</span>
-            <span className="text-[11px] sm:text-xs text-gray-400 mt-0.5">
+          <div className="p-3 sm:p-4 rounded-2xl bg-white/95 dark:bg-[#131822]/80 border border-slate-200/90 dark:border-white/5 backdrop-blur-md shadow-sm flex flex-col items-center text-center transition-all">
+            <span className="text-base sm:text-2xl font-black text-slate-900 dark:text-white">100%</span>
+            <span className="text-[11px] sm:text-xs text-slate-600 dark:text-gray-400 mt-0.5">
               {t.hero.stats.routes}
             </span>
           </div>
-          <div className="p-3 sm:p-4 rounded-2xl bg-[#131822]/80 border border-white/5 backdrop-blur-md flex flex-col items-center text-center">
+          <div className="p-3 sm:p-4 rounded-2xl bg-white/95 dark:bg-[#131822]/80 border border-slate-200/90 dark:border-white/5 backdrop-blur-md shadow-sm flex flex-col items-center text-center transition-all">
             <span className="text-base sm:text-2xl font-black text-[#FF6B00]">0%</span>
-            <span className="text-[11px] sm:text-xs text-gray-400 mt-0.5">
+            <span className="text-[11px] sm:text-xs text-slate-600 dark:text-gray-400 mt-0.5">
               {t.hero.stats.commission}
             </span>
           </div>
