@@ -9,7 +9,7 @@ export default function Header({ lang, setLang, t }) {
 
   return (
     <header className="sticky top-0 z-40 w-full bg-[#0B0E14]/85 backdrop-blur-xl border-b border-white/[0.08] transition-all">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
         {/* Brand Logo & Name */}
         <a 
           href="/" 
@@ -17,9 +17,9 @@ export default function Header({ lang, setLang, t }) {
             e.preventDefault(); 
             window.scrollTo({ top: 0, behavior: 'smooth' }); 
           }} 
-          className="flex items-center space-x-3 group"
+          className="flex items-center space-x-2 sm:space-x-3 group shrink-0 min-w-0"
         >
-          <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-[#181F2C] to-[#131822] p-1.5 border border-white/10 group-hover:border-[#FF6B00]/50 transition-colors shadow-sm flex items-center justify-center overflow-hidden">
+          <div className="relative w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-gradient-to-br from-[#181F2C] to-[#131822] p-1 sm:p-1.5 border border-white/10 group-hover:border-[#FF6B00]/50 transition-colors shadow-sm flex items-center justify-center overflow-hidden shrink-0">
             <img 
               src="/assets/brand/logo.png" 
               alt="Humo Logistics Logo" 
@@ -33,12 +33,12 @@ export default function Header({ lang, setLang, t }) {
               }}
             />
           </div>
-          <div className="flex flex-col">
-            <div className="flex items-center space-x-1.5">
-              <span className="font-extrabold text-lg sm:text-xl tracking-tight text-white group-hover:text-[#FF6B00] transition-colors">
+          <div className="flex flex-col truncate">
+            <div className="flex items-center space-x-1 sm:space-x-1.5">
+              <span className="font-extrabold text-sm sm:text-xl tracking-tight text-white group-hover:text-[#FF6B00] transition-colors">
                 Humo
               </span>
-              <span className="font-bold text-lg sm:text-xl tracking-tight text-[#FF6B00]">
+              <span className="font-bold text-sm sm:text-xl tracking-tight text-[#FF6B00]">
                 Logistics
               </span>
             </div>
@@ -49,12 +49,13 @@ export default function Header({ lang, setLang, t }) {
         </a>
 
         {/* Right side controls: Lang switcher + Telegram Support */}
-        <div className="flex items-center space-x-2 sm:space-x-3">
+        <div className="flex items-center space-x-1.5 sm:space-x-3 shrink-0">
           {/* UZ / RU Language Switcher */}
-          <div className="flex items-center bg-[#131822] p-1 rounded-full border border-white/10 text-xs font-semibold">
+          <div className="flex items-center bg-[#131822] p-0.5 sm:p-1 rounded-full border border-white/10 text-[11px] sm:text-xs font-semibold">
             <button
-              onClick={() => toggleLang('uz')}
-              className={`px-2.5 py-1 rounded-full transition-all duration-200 ${
+              type="button"
+              onClick={() => setLang('uz')}
+              className={`px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full transition-all duration-200 cursor-pointer ${
                 lang === 'uz'
                   ? 'bg-[#FF6B00] text-white shadow-md shadow-[#FF6B00]/30 font-bold'
                   : 'text-gray-400 hover:text-white'
@@ -63,8 +64,9 @@ export default function Header({ lang, setLang, t }) {
               UZ
             </button>
             <button
-              onClick={() => toggleLang('ru')}
-              className={`px-2.5 py-1 rounded-full transition-all duration-200 ${
+              type="button"
+              onClick={() => setLang('ru')}
+              className={`px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full transition-all duration-200 cursor-pointer ${
                 lang === 'ru'
                   ? 'bg-[#FF6B00] text-white shadow-md shadow-[#FF6B00]/30 font-bold'
                   : 'text-gray-400 hover:text-white'
@@ -79,9 +81,9 @@ export default function Header({ lang, setLang, t }) {
             href={APP_CONFIG.TELEGRAM_SUPPORT_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center space-x-1.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-medium text-white transition-all active:scale-95"
+            className="flex items-center space-x-1 sm:space-x-1.5 px-2.5 py-1 sm:px-4 sm:py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] sm:text-sm font-medium text-white transition-all active:scale-95 shrink-0"
           >
-            <Send className="w-3.5 h-3.5 text-[#2AABEE]" />
+            <Send className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#2AABEE]" />
             <span>{t.header.contactBtn}</span>
           </a>
         </div>

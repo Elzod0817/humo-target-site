@@ -77,24 +77,24 @@ export default function Hero({ t, onDownloadClick }) {
         </p>
 
         {/* CTA Area */}
-        <div className="w-full max-w-md flex flex-col items-center space-y-4">
+        <div className="w-full max-w-md flex flex-col items-center space-y-4 px-4 sm:px-0">
           {/* Main Google Play CTA Button */}
           <a
             href={APP_CONFIG.GOOGLE_PLAY_URL}
             onClick={onDownloadClick}
             target={isGooglePlayLive() ? "_blank" : undefined}
             rel={isGooglePlayLive() ? "noopener noreferrer" : undefined}
-            className="group relative w-full sm:w-auto inline-flex items-center justify-center space-x-3.5 px-6 sm:px-8 py-4 sm:py-4.5 rounded-2xl bg-gradient-to-r from-[#FF6B00] to-[#FF5500] hover:from-[#FF771A] hover:to-[#FF6B00] text-white font-bold text-base sm:text-lg shadow-glow-orange hover:shadow-glow-orange-lg transition-all duration-300 active:scale-[0.98] border border-[#FF8533]/40 cursor-pointer"
+            className="group relative w-full sm:w-auto inline-flex items-center justify-center space-x-3 px-5 sm:px-8 py-3.5 sm:py-4.5 rounded-2xl bg-gradient-to-r from-[#FF6B00] to-[#FF5500] hover:from-[#FF771A] hover:to-[#FF6B00] text-white font-bold text-sm sm:text-lg shadow-glow-orange hover:shadow-glow-orange-lg transition-all duration-300 active:scale-[0.98] border border-[#FF8533]/40 cursor-pointer"
           >
-            <GooglePlayIcon className="w-6 h-6 sm:w-7 sm:h-7 shrink-0 drop-shadow" />
-            <span className="tracking-tight whitespace-nowrap">
+            <GooglePlayIcon className="w-5 h-5 sm:w-7 sm:h-7 shrink-0 drop-shadow" />
+            <span className="tracking-tight text-center leading-tight">
               {t.hero.ctaPrimary}
             </span>
-            <ArrowRight className="w-5 h-5 ml-1 transition-transform group-hover:translate-x-1" />
+            <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-1 shrink-0 transition-transform group-hover:translate-x-1" />
           </a>
 
           {/* iOS Note with Telegram link */}
-          <div className="flex items-center justify-center flex-wrap gap-1.5 text-xs sm:text-sm text-gray-400 font-normal px-2 text-center">
+          <div className="flex items-center justify-center flex-wrap gap-1.5 text-xs sm:text-sm text-gray-400 font-normal px-4 text-center leading-relaxed max-w-sm sm:max-w-md">
             <span>{t.hero.iosNoteStart} •</span>
             <a
               href={APP_CONFIG.TELEGRAM_CHANNEL_URL}

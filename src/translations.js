@@ -25,9 +25,9 @@ export const translations = {
       iosNoteStart: "iOS (iPhone) versiyasi tez kunda",
       iosNoteAction: "Telegram kanalimizga qo‘shiling",
       stats: {
-        drivers: "5,000+ Faol haydovchilar",
-        routes: "100% O‘zbekiston & MDH",
-        commission: "0% Vositachilik"
+        drivers: "Faol haydovchilar",
+        routes: "O'zbekiston & MDH",
+        commission: "Vositachilik"
       },
       downloadNotice: {
         title: "Google Play relizi",
@@ -217,9 +217,9 @@ export const translations = {
       iosNoteStart: "Версия для iOS (iPhone) скоро",
       iosNoteAction: "Подпишитесь на наш Telegram-канал",
       stats: {
-        drivers: "5,000+ Водителей",
-        routes: "100% Узбекистан и СНГ",
-        commission: "0% Комиссии"
+        drivers: "Активных водителей",
+        routes: "Узбекистан и СНГ",
+        commission: "Комиссия"
       },
       downloadNotice: {
         title: "Релиз в Google Play",

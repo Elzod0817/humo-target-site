@@ -38,7 +38,7 @@ export default function StickyBottomCTA({ t, onDownloadClick }) {
           </div>
           <div className="flex flex-col truncate">
             <span className="text-xs font-bold text-white truncate">Humo Logistics</span>
-            <span className="text-[10px] text-gray-400 truncate">{t.hero.stats.commission}</span>
+            <span className="text-[10px] text-gray-400 truncate">0% {t.hero.stats.commission}</span>
           </div>
         </div>
 
